@@ -1,0 +1,31 @@
+import mongoose from "mongoose"
+
+const companySchema=new mongoose.Schema({
+    name:{
+        type:String,
+        required:true
+    },
+    description:{
+        type:String,
+        required:true
+    },
+    website:{
+        type:String
+    },
+    location:{
+        type:String,
+        
+    },
+    loge:{
+        type:String
+    },
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"user",
+        required:true
+    }
+},{timestamps:true})
+
+
+const companyModel=mongoose.model("company",companySchema)
+export default companyModel
